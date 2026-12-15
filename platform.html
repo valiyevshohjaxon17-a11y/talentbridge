@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TALENTBRIDGE — Platforma (prototip)</title>
+<style>
+/* ============ DIZAYN TOKENLARI ============
+   Barcha ranglar, radius va soyalar shu yerda. Dizayner o'zgartirsa, sayt ham o'zgaradi. */
+:root{
+  --brand:#2563eb; --brand-2:#0ea5a4; --accent:#f59e0b; --danger:#dc2626; --ok:#16a34a;
+  --bg:#f5f7fb; --surface:#ffffff; --ink:#0f172a; --muted:#5b6478; --line:#e3e7ef;
+  --radius:14px; --radius-sm:10px; --shadow:0 8px 24px rgba(15,23,42,.08);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --space:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1220;--surface:#121a2b;--ink:#e8edf7;--muted:#98a2b8;--line:#22304a;--shadow:0 8px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--brand);text-decoration:none}
+h1,h2,h3{margin:0 0 10px;line-height:1.25}
+h1{font-size:26px} h2{font-size:20px} h3{font-size:17px}
+.muted{color:var(--muted)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+/* Header */
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;color:var(--ink)}
+.logo span{color:var(--brand)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:500}
+nav a.active,nav a:hover{background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
+.role{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+select,input,textarea{font:inherit;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+
+/* Layout */
+main{padding:28px 0 60px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;gap:var(--space)}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* Cards & panels */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card.stat b{display:block;font-size:28px;color:var(--brand)}
+.card.stat span{font-size:13px;color:var(--muted)}
+.project{display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.project:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(37,99,235,.14)}
+.project p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+.meta span{background:var(--bg);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* Buttons & badges */
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;background:var(--brand);color:#fff;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ok{background:var(--ok)} .btn-danger{background:var(--danger)}
+.btn-sm{padding:6px 12px;font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.b-blue{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand)}
+.b-green{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.b-red{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+.b-amber{background:color-mix(in srgb,var(--accent) 20%,transparent);color:#b45309}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Forms */
+form.stack label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.field-err{color:var(--danger);font-size:13px;min-height:18px}
+.hint{font-size:13px;color:var(--muted)}
+
+/* Tables */
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.table th{color:var(--muted);font-weight:600;font-size:13px}
+.table-wrap{overflow-x:auto}
+
+/* States */
+.empty{text-align:center;padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.notice{padding:14px 16px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:14px}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;transition:transform .3s;z-index:50;max-width:90vw}
+#toast.show{transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topbar">
+    <a class="logo" href="#loyihalar">TALENT<span>BRIDGE</span></a>
+    <nav id="nav"></nav>
+    <label class="role">Rol:
+      <select id="roleSel" style="width:auto;padding:6px 10px">
+        <option value="student">Talaba</option>
+        <option value="company">Kompaniya</option>
+        <option value="university">Universitet</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="app"></div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>TALENTBRIDGE · Prototip. Ma'lumotlar faqat shu brauzerda saqlanadi.</span>
+    <button class="btn btn-ghost btn-sm" data-act="reset">Demo ma'lumotlarni tiklash</button>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ MA'LUMOTLAR ============ */
+const KEY = 'tb_platform_v1';
+const CATS = {marketing:'Marketing', tourism:'Turizm', analytics:'Tahlil', it:'Raqamli yechim'};
+const STATUS = {
+  applied:['Yuborilgan','b-blue'], accepted:['Qabul qilingan','b-green'], rejected:['Rad etilgan','b-red'],
+  pending:['Tekshirilmoqda','b-amber'], approved:['Faol','b-green']
+};
+const ACCESS = {talaba:'student', kompaniya:'company', universitet:'university', admin:'admin'};
+
+function seed(){
+  return {
+    profile: null,
+    company: null,
+    projects: [
+      {id:'p1', title:'Mehmonxonaga mijoz jalb qilish', cat:'marketing', company:'Samarqand mehmonxonasi (namuna)', desc:'Ijtimoiy tarmoqlar uchun kontent strategiyasi va reklama rejasi tayyorlash.', team:3, weeks:4, pay:1500000, status:'approved'},
+      {id:'p2', title:'Yangi turpaket yaratish', cat:'tourism', company:'Turistik firma (namuna)', desc:'Maqsadli auditoriya, marshrut va narx tahlili, sotuv rejasi.', team:2, weeks:3, pay:1000000, status:'approved'},
+      {id:'p3', title:'Mijozlarni qayta jalb qilish (CRM)', cat:'analytics', company:'Mehmonxona (namuna)', desc:'Mijozlar bazasini tahlil qilish va sodiqlik dasturi taklifi.', team:3, weeks:4, pay:1800000, status:'approved'},
+      {id:'p4', title:'Ko\'p tilli turistik xizmat yechimi', cat:'it', company:'Turizm agentligi (namuna)', desc:'Xorijiy turistlar uchun tarjima va aloqa yo\'llarini tavsiflash.', team:2, weeks:2, pay:900000, status:'approved'}
+    ],
+    applications: []
+  };
+}
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.projects) return d; }catch(e){}
+  return seed();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){} }
+let db = load();
+let role = localStorage.getItem('tb_role') || 'student';
+document.getElementById('roleSel').value = role;
+
+/* ============ YORDAMCHI ============ */
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function money(n){ return n ? Number(n).toLocaleString('ru-RU') + " so'm" : '—'; }
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function badge(k){ const [t,c] = STATUS[k] || [k,'b-blue']; return `<span class="badge ${c}">${esc(t)}</span>`; }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function empty(title, text){ return `<div class="empty"><b>${esc(title)}</b>${esc(text)}</div>`; }
+function projectById(id){ return db.projects.find(p => p.id === id); }
+function myApplications(){ return db.applications.filter(a => a.studentId === 'me'); }
+
+/* ============ NAVIGATSIYA ============ */
+function renderNav(current){
+  const links = [['loyihalar','Loyihalar']];
+  if(role === 'student') links.push(['talaba','Mening kabinetim']);
+  if(role === 'company') links.push(['kompaniya','Kompaniya paneli']);
+  if(role === 'university') links.push(['universitet','Universitet paneli']);
+  if(role === 'admin') links.push(['admin','Admin']);
+  document.getElementById('nav').innerHTML = links
+    .map(([h,t]) => `<a href="#${h}" class="${current===h?'active':''}">${t}</a>`).join('');
+}
+
+/* ============ SAHIFALAR ============ */
+function viewList(cat){
+  const filters = [['', 'Barchasi'], ...Object.entries(CATS)];
+  const chips = filters.map(([k,t]) =>
+    `<a class="chip ${(cat||'')===k?'active':''}" href="#loyihalar${k?'/'+k:''}">${esc(t)}</a>`).join('');
+  const list = db.projects.filter(p => p.status === 'approved' && (!cat || p.cat === cat));
+  const cards = list.length ? list.map(p => `
+    <a class="card project" href="#loyiha/${p.id}" style="color:inherit">
+      <div class="row"><span class="badge b-blue">${esc(CATS[p.cat])}</span><span class="muted" style="font-size:13px">${esc(p.company)}</span></div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.desc)}</p>
+      <div class="meta"><span>${p.team} talaba</span><span>${p.weeks} hafta</span><span>${money(p.pay)}</span></div>
+    </a>`).join('') : empty('Bu yo\'nalishda loyiha yo\'q', 'Boshqa yo\'nalishni tanlang.');
+  return `
+    <div class="page-head"><div><h1>Real loyihalar bozori</h1><p class="muted">Kompaniyalarning haqiqiy vazifalari. Har bir loyiha haq bilan to'lanadi.</p></div></div>
+    <div class="chips">${chips}</div>
+    <div class="grid g3">${cards}</div>`;
+}
+
+function viewProject(id){
+  const p = projectById(id);
+  if(!p) return empty('Loyiha topilmadi', 'Havola eskirgan bo\'lishi mumkin.');
+  let action = '';
+  const applied = db.applications.find(a => a.projectId === p.id && a.studentId === 'me');
+  if(role !== 'student'){
+    action = `<div class="notice">Arizа yuborish faqat talabalar uchun. Talaba rolini tanlang.</div>`;
+  } else if(!db.profile){
+    action = `<div class="notice">Avval <a href="#talaba">kabinetingizda</a> profilingizni to'ldiring.</div>`;
+  } else if(applied){
+    action = `<div class="row"><span>Sizning arizangiz:</span>${badge(applied.status)}</div>`;
+  } else {
+    action = `<button class="btn" data-act="apply" data-id="${p.id}">Ariza yuborish</button>`;
+  }
+  return `
+    <a href="#loyihalar" class="muted" style="font-size:14px">← Loyihalarga qaytish</a>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="card stack">
+        <span class="badge b-blue" style="width:fit-content">${esc(CATS[p.cat])}</span>
+        <h1>${esc(p.title)}</h1>
+        <p class="muted" style="margin:0">${esc(p.company)}</p>
+        <p>${esc(p.desc)}</p>
+      </div>
+      <div class="card stack">
+        <div class="row"><span class="muted">Jamoa</span><b>${p.team} talaba</b></div>
+        <div class="row"><span class="muted">Muddat</span><b>${p.weeks} hafta</b></div>
+        <div class="row"><span class="muted">To'lov</span><b>${money(p.pay)}</b></div>
+        <p class="hint" style="margin:0">To'lov va topshiriq hajmi ariza tasdiqlanganda kelishiladi.</p>
+        ${action}
+      </div>
+    </div>`;
+}
+
+function viewStudent(){
+  const pr = db.profile || {name:'', direction:'', skills:'', portfolio:''};
+  const apps = myApplications().map(a => {
+    const p = projectById(a.projectId);
+    return `<tr><td>${esc(p ? p.title : '—')}</td><td>${badge(a.status)}</td></tr>`;
+  }).join('');
+  return `
+    <div class="page-head"><div><h1>Mening kabinetim</h1><p class="muted">Profilingiz va arizalaringiz.</p></div></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="card">
+        <h2>Profil</h2>
+        <form class="stack" data-form="profile">
+          <label>Ism-familiya<input name="name" required maxlength="80" value="${esc(pr.name)}"></label>
+          <label>Yo'nalish<input name="direction" maxlength="80" value="${esc(pr.direction)}" placeholder="Masalan: Turizm va mehmondo'stlik"></label>
+          <label>Ko'nikmalar<input name="skills" maxlength="200" value="${esc(pr.skills)}" placeholder="Vergul bilan: Excel, Instagram, Ingliz tili"></label>
+          <label>Portfolio havolasi<input name="portfolio" maxlength="200" value="${esc(pr.portfolio)}" placeholder="https://"></label>
+          <div class="field-err" data-err></div>
+          <button class="btn" type="submit">Saqlash</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Mening arizalarim</h2>
+        ${apps ? `<div class="table-wrap"><table class="table"><thead><tr><th>Loyiha</th><th>Holat</th></tr></thead><tbody>${apps}</tbody></table></div>`
+               : empty('Hozircha ariza yo\'q', 'Loyihalar bozoridan mos loyihani tanlang.')}
+        <p style="margin-top:14px"><a href="#loyihalar">Loyihalarni ko'rish →</a></p>
+      </div>
+    </div>`;
+}
+
+function viewCompany(){
+  if(!db.company){
+    return `
+      <div class="page-head"><div><h1>Kompaniya paneli</h1></div></div>
+      <div class="card" style="max-width:520px">
+        <h2>Kompaniya nomi</h2>
+        <form class="stack" data-form="company">
+          <label>Kompaniya nomi<input name="name" required maxlength="100" placeholder="Masalan: Samarqand mehmonxonasi"></label>
+          <div class="field-err" data-err></div>
+          <button class="btn" type="submit">Davom etish</button>
+        </form>
+      </div>`;
+  }
+  const mine = db.projects.filter(p => p.company === db.company.name);
+  const rows = mine.map(p => {
+    const apps = db.applications.filter(a => a.projectId === p.id);
+    const appRows = apps.length ? apps.map(a => `
+      <tr><td>${esc(a.studentName)}</td><td>${badge(a.status)}</td>
+      <td>${a.status==='applied' ? `<button class="btn btn-ok btn-sm" data-act="appStatus" data-id="${a.id}" data-v="accepted">Qabul</button>
+      <button class="btn btn-danger btn-sm" data-act="appStatus" data-id="${a.id}" data-v="rejected">Rad</button>` : ''}</td></tr>`).join('')
+      : `<tr><td colspan="3" class="muted">Hali ariza yo'q</td></tr>`;
+    return `
+      <div class="card stack">
+        <div class="row"><h3 style="margin:0">${esc(p.title)}</h3>${badge(p.status)}</div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Talaba</th><th>Holat</th><th></th></tr></thead><tbody>${appRows}</tbody></table></div>
+      </div>`;
+  }).join('') || empty('Loyihalaringiz yo\'q', 'Quyidagi forma orqali yangi loyiha joylang.');
+  return `
+    <div class="page-head"><div><h1>${esc(db.company.name)}</h1><p class="muted">Loyihalaringiz va arizachilar.</p></div></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="stack">${rows}</div>
+      <div class="card">
+        <h2>Yangi loyiha</h2>
+        <form class="stack" data-form="project">
+          <label>Sarlavha<input name="title" required maxlength="120"></label>
+          <label>Yo'nalish
+            <select name="cat">${Object.entries(CATS).map(([k,t]) => `<option value="${k}">${t}</option>`).join('')}</select>
+          </label>
+          <label>Tavsif<textarea name="desc" required maxlength="600"></textarea></label>
+          <div class="grid g3" style="gap:10px">
+            <label>Talabalar<input name="team" type="number" min="1" max="10" value="2" required></label>
+            <label>Hafta<input name="weeks" type="number" min="1" max="26" value="4" required></label>
+            <label>To'lov (so'm)<input name="pay" type="number" min="1" required></label>
+          </div>
+          <p class="hint" style="margin:0">Bepul loyihalar qabul qilinmaydi. To'lov miqdori majburiy.</p>
+          <div class="field-err" data-err></div>
+          <button class="btn" type="submit">Tekshiruvga yuborish</button>
+        </form>
+      </div>
+    </div>`;
+}
+
+function viewUniversity(){
+  const approved = db.projects.filter(p => p.status === 'approved').length;
+  const total = db.applications.length;
+  const accepted = db.applications.filter(a => a.status === 'accepted').length;
+  const rate = total ? Math.round(accepted / total * 100) : 0;
+  return `
+    <div class="page-head"><div><h1>Universitet paneli</h1><p class="muted">Amaliyot va natijalar bo'yicha umumiy ko'rsatkichlar. Demo ma'lumot.</p></div></div>
+    <div class="grid g4" style="margin-bottom:20px">
+      <div class="card stat"><b>${approved}</b><span>Faol loyihalar</span></div>
+      <div class="card stat"><b>${total}</b><span>Jami arizalar</span></div>
+      <div class="card stat"><b>${accepted}</b><span>Qabul qilingan</span></div>
+      <div class="card stat"><b>${rate}%</b><span>Qabul darajasi</span></div>
+    </div>
+    <div class="card">
+      <h2>Arizalar ro'yxati</h2>
+      ${db.applications.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Talaba</th><th>Loyiha</th><th>Holat</th></tr></thead><tbody>${
+        db.applications.map(a => `<tr><td>${esc(a.studentName)}</td><td>${esc((projectById(a.projectId)||{}).title || '—')}</td><td>${badge(a.status)}</td></tr>`).join('')
+      }</tbody></table></div>` : empty('Hozircha ariza yo\'q', 'Talabalar ariza yuborgach, shu yerda ko\'rinadi.')}
+    </div>`;
+}
+
+function viewAdmin(){
+  const pending = db.projects.filter(p => p.status === 'pending');
+  const rows = pending.map(p => `
+    <tr><td>${esc(p.title)}</td><td>${esc(p.company)}</td><td>${money(p.pay)}</td>
+    <td><button class="btn btn-ok btn-sm" data-act="approve" data-id="${p.id}" data-v="approved">Tasdiqlash</button>
+    <button class="btn btn-danger btn-sm" data-act="approve" data-id="${p.id}" data-v="rejected">Rad</button></td></tr>`).join('');
+  return `
+    <div class="page-head"><div><h1>Admin</h1><p class="muted">Yangi loyihalarni tekshirish.</p></div></div>
+    <div class="card">
+      <h2>Tekshiruvdagi loyihalar (${pending.length})</h2>
+      ${pending.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Loyiha</th><th>Kompaniya</th><th>To'lov</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : empty('Tekshiruvda loyiha yo\'q', 'Kompaniyalar yangi loyiha joylaganda shu yerda ko\'rinadi.')}
+    </div>`;
+}
+
+/* ============ MARSHRUTLASH ============ */
+function render(){
+  const raw = location.hash.replace(/^#\/?/, '') || 'loyihalar';
+  const [view, arg] = raw.split('/');
+  renderNav(view);
+  let html;
+  if(view === 'loyihalar') html = viewList(arg);
+  else if(view === 'loyiha') html = viewProject(arg);
+  else if(ACCESS[view]){
+    if(ACCESS[view] === role){
+      html = ({talaba:viewStudent, kompaniya:viewCompany, universitet:viewUniversity, admin:viewAdmin})[view]();
+    } else {
+      html = empty('Bu bo\'lim boshqa rol uchun', 'Yuqoridagi "Rol" ro\'yxatidan tegishli rolni tanlang.');
+    }
+  }
+  else html = empty('Sahifa topilmadi', 'Loyihalar sahifasiga qayting.');
+  document.getElementById('app').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', render);
+
+/* ============ HARAKATLAR ============ */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if(!t) return;
+  const act = t.dataset.act, id = t.dataset.id, v = t.dataset.v;
+
+  if(act === 'apply'){
+    if(role !== 'student' || !db.profile) return;
+    if(db.applications.some(a => a.projectId === id && a.studentId === 'me')) return;
+    db.applications.push({id: uid(), projectId: id, studentId: 'me', studentName: db.profile.name, status: 'applied', created: Date.now()});
+    save(); toast('Ariza yuborildi'); render();
+  }
+  if(act === 'appStatus'){
+    const a = db.applications.find(x => x.id === id);
+    if(a){ a.status = v; save(); toast(v === 'accepted' ? 'Talaba qabul qilindi' : 'Ariza rad etildi'); render(); }
+  }
+  if(act === 'approve'){
+    const p = projectById(id);
+    if(p){ p.status = v; save(); toast(v === 'approved' ? 'Loyiha tasdiqlandi' : 'Loyiha rad etildi'); render(); }
+  }
+  if(act === 'reset'){
+    if(confirm('Barcha demo ma\'lumotlar o\'chiriladi. Davom etasizmi?')){
+      localStorage.removeItem(KEY); db = seed(); save(); toast('Demo tiklandi'); render();
+    }
+  }
+});
+
+/* ============ FORMALAR ============ */
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-form]');
+  if(!f) return;
+  e.preventDefault();
+  const err = f.querySelector('[data-err]');
+  const fd = new FormData(f);
+  const val = k => String(fd.get(k) || '').trim();
+  err.textContent = '';
+
+  if(f.dataset.form === 'profile'){
+    if(!val('name')){ err.textContent = 'Ismingizni kiriting.'; return; }
+    db.profile = {name: val('name'), direction: val('direction'), skills: val('skills'), portfolio: val('portfolio')};
+    // Ism o'zgarsa, mavjud arizalardagi nomni ham yangilash
+    db.applications.forEach(a => { if(a.studentId === 'me') a.studentName = db.profile.name; });
+    save(); toast('Profil saqlandi'); render(); return;
+  }
+  if(f.dataset.form === 'company'){
+    if(!val('name')){ err.textContent = 'Kompaniya nomini kiriting.'; return; }
+    db.company = {name: val('name')}; save(); toast('Kompaniya saqlandi'); render(); return;
+  }
+  if(f.dataset.form === 'project'){
+    const pay = Number(val('pay'));
+    if(!(pay > 0)){ err.textContent = 'To\'lov miqdorini kiriting. Bepul loyiha qabul qilinmaydi.'; return; }
+    const team = Number(val('team')), weeks = Number(val('weeks'));
+    if(!(team >= 1 && team <= 10) || !(weeks >= 1 && weeks <= 26)){ err.textContent = 'Talabalar 1–10, muddat 1–26 hafta bo\'lishi kerak.'; return; }
+    db.projects.push({id: uid(), title: val('title'), cat: val('cat'), company: db.company.name,
+      desc: val('desc'), team, weeks, pay, status: 'pending'});
+    save(); toast('Loyiha tekshiruvga yuborildi'); render();
+  }
+});
+
+/* ============ ISHGA TUSHIRISH ============ */
+document.getElementById('roleSel').addEventListener('change', e => {
+  role = e.target.value; localStorage.setItem('tb_role', role); render();
+});
+render();
+</script>
+</body>
+</html>
