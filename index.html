@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TALENTBRIDGE — Talabalar uchun real amaliyot platformasi</title>
+<meta name="claude:search" content="TALENTBRIDGE is a Uzbek-language startup landing page for a platform connecting university students with real company projects, internships, mentorship and job matching. Includes project marketplace, business model, roadmap and partner contact form.">
+<style>
+:root{
+  --bg:#f7f8fb;--surface:#ffffff;--ink:#0f172a;--muted:#5b6478;--line:#e3e7ef;
+  --brand:#2563eb;--brand-2:#0ea5a4;--accent:#f59e0b;--dark:#0b1220;
+  --radius:16px;--shadow:0 10px 30px rgba(15,23,42,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0b1220;--surface:#121a2b;--ink:#e8edf7;--muted:#98a2b8;--line:#22304a;--shadow:0 10px 30px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-top:env(safe-area-inset-top,0px)}
+img,svg{max-width:100%}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.2;margin:0 0 12px}
+h2{font-size:clamp(26px,3.6vw,36px)}
+h3{font-size:19px}
+.lead{color:var(--muted);font-size:17px;max-width:720px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-2);margin-bottom:10px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;padding:12px 22px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(37,99,235,.14);border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.logo-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:15px;font-weight:800;margin-right:8px;vertical-align:middle;box-shadow:0 6px 14px rgba(37,99,235,.3)}
+section h2{letter-spacing:-.01em}
+.eyebrow{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--brand-2) 12%,transparent)}
+.hero .stat{transition:transform .25s ease}.hero .stat:hover{transform:translateY(-3px)}
+@media (max-width:560px){.hero{padding:56px 0 48px}.cta-row .btn{width:100%;text-align:center}}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.g3,.g4,.g5{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:560px){.g3,.g4,.g5,.g2{grid-template-columns:1fr}section{padding:52px 0}}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.02em;color:var(--ink)}
+.logo span{color:var(--brand)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--muted);font-size:15px;font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;font-size:26px;color:var(--ink);cursor:pointer}
+@media(max-width:860px){.nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--surface);padding:16px 20px;border-bottom:1px solid var(--line)}.nav ul.open{display:flex}.menu-btn{display:block}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:88px 0 72px;background:radial-gradient(1200px 500px at 80% -10%,rgba(37,99,235,.18),transparent 60%),radial-gradient(900px 400px at -10% 10%,rgba(14,165,164,.16),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 70%);mask-image:linear-gradient(to bottom,#000,transparent 70%);opacity:.5}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,5.4vw,58px);letter-spacing:-.02em;max-width:860px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:18px 0 30px;font-size:19px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.stat b{display:block;font-size:28px;color:var(--brand)}
+.stat small{color:var(--muted);font-size:13px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.source{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* PROBLEM */
+.problem-card h3{display:flex;align-items:center;gap:10px}
+.problem-card .ic{font-size:24px}
+.problem-card p{margin:0;color:var(--muted)}
+.arrow-line{display:flex;align-items:center;gap:12px;margin-top:18px;color:var(--brand-2);font-weight:600}
+
+/* HOW */
+.steps{counter-reset:step}
+.step{position:relative;padding-top:56px}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:20px;left:24px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;display:grid;place-items:center}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* MARKETPLACE */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.project{display:flex;flex-direction:column;gap:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);width:fit-content}
+.project p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.project .meta{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.project .btn{margin-top:6px;padding:9px 16px;font-size:14px;align-self:flex-start}
+.hidden{display:none!important}
+
+/* CASE */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.case ol{padding-left:20px;margin:0}
+.case li{margin-bottom:8px}
+@media(max-width:860px){.case{grid-template-columns:1fr}}
+.pill-dark{background:var(--dark);color:#e8edf7;border-color:var(--dark)}
+
+/* AUDIENCES */
+.aud h3 span{font-size:24px;margin-right:6px}
+.aud ul{padding-left:18px;margin:10px 0 0;color:var(--muted)}
+.aud li{margin:4px 0}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:color-mix(in srgb,var(--brand) 8%,var(--surface));font-size:14px}
+td{color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* COMPARE */
+.hl{background:color-mix(in srgb,var(--brand-2) 12%,transparent)!important;color:var(--ink)!important;font-weight:600}
+
+/* INVEST */
+.invest{background:var(--dark);color:#e8edf7}
+.invest .lead{color:#a9b4cc}
+.invest .card{background:#121a2b;border-color:#22304a;box-shadow:none}
+.invest .card p{color:#a9b4cc}
+.kpi{font-size:34px;font-weight:800;color:#60a5fa}
+.progress{height:10px;border-radius:999px;background:#1e293b;overflow:hidden;margin-top:14px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width 1.2s ease}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl{position:relative;margin-bottom:22px}
+.tl::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 20%,transparent)}
+.tl small{color:var(--brand-2);font-weight:700}
+.tl p{margin:4px 0 0;color:var(--muted)}
+
+/* MODULES */
+.mod{display:flex;gap:14px;align-items:flex-start}
+.mod .num{flex:0 0 38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--brand) 14%,transparent);display:grid;place-items:center;font-size:18px}
+.mod p{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+/* FORM */
+.form-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+@media(max-width:860px){.form-wrap{grid-template-columns:1fr}}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+textarea{min-height:110px;resize:vertical}
+.msg{padding:12px 14px;border-radius:12px;font-size:14px;display:none}
+.msg.ok{display:block;background:color-mix(in srgb,var(--brand-2) 18%,transparent);color:var(--ink)}
+.msg.err{display:block;background:color-mix(in srgb,#ef4444 15%,transparent);color:var(--ink)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal.open{display:flex}
+.modal-box{background:var(--surface);border-radius:var(--radius);padding:28px;max-width:480px;width:100%;position:relative;box-shadow:var(--shadow)}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+
+/* FOOTER */
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">TB</span>TALENT<span>BRIDGE</span></a>
+    <button class="menu-btn" aria-label="Menyu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+    <ul>
+      <li><a href="#muammo">Muammo</a></li>
+      <li><a href="#qanday">Qanday ishlaydi</a></li>
+      <li><a href="#loyihalar">Loyihalar</a></li>
+      <li><a href="#biznes">Biznes model</a></li>
+      <li><a href="#investor">Investor</a></li>
+      <li><a href="#reja">Reja</a></li>
+      <li><a href="#boglanish">Bog'lanish</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">EdTech · HRTech · Marketplace</span>
+    <h1>Talabalar <em>nazariyani amaliyotga</em> aylantiradi. Kompaniyalar esa tayyor mutaxassisni topadi.</h1>
+    <p class="lead">TALENTBRIDGE — talabalarni real biznes muammolari, amaliyot joylari, mentorlik va ish imkoniyatlari bilan bog'lovchi raqamli platforma.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#boglanish" onclick="openModal('student')">Talaba sifatida qo'shilish</a>
+      <a class="btn btn-ghost" href="#boglanish" onclick="openModal('company')">Kompaniya sifatida loyiha joylash</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="1.54" data-dec="2">0</b><small>mln talaba oliy ta'limda (2025/2026)</small></div>
+      <div class="stat"><b data-count="600" data-suffix="+ ming">0</b><small>yiliga mehnat bozoriga kiruvchi yangi ishchi kuchi</small></div>
+      <div class="stat"><b data-count="323" data-suffix=" ming+">0</b><small>talaba bitirdi (2025/2026 o'quv yili)</small></div>
+      <div class="stat"><b data-count="7700" data-suffix="+">0</b><small>ish beruvchi TalabaExpo tadbirlarida qatnashdi (2026)</small></div>
+    </div>
+    <p class="source">Manba: Invest Uzbekistan va O'zbekiston Respublikasi Hukumat portali ma'lumotlari. Raqamlar tekshirilib, yangilanib turishi kerak.</p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="muammo">
+  <div class="wrap">
+    <span class="eyebrow">Muammo</span>
+    <h2>Talabada tajriba yo'q, kompaniyada esa tayyor xodim yetishmaydi</h2>
+    <p class="lead">Ikki tomon bir-birini topa olmaydi. Mana, asosiy uzilishlar:</p>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card problem-card reveal"><h3><span class="ic">🎓</span>Talabada tajriba yo'q</h3><p>Diplom bor, lekin real loyihada ishlagan tajriba yo'q.</p><div class="arrow-line">→ Real kompaniya loyihalari</div></div>
+      <div class="card problem-card reveal"><h3><span class="ic">🔍</span>Amaliyot joyini topish qiyin</h3><p>Yaxshi kompaniyalar bilan aloqa topish uchun tanish-bilish kerak.</p><div class="arrow-line">→ Kompaniyalar bilan hamkorlik</div></div>
+      <div class="card problem-card reveal"><h3><span class="ic">🧑‍💼</span>Ish beruvchi tajribali xodim izlaydi</h3><p>Rezyume ko'p, lekin ishni haqiqatda qila olishini tekshirish qiyin.</p><div class="arrow-line">→ Portfolio va reyting</div></div>
+      <div class="card problem-card reveal"><h3><span class="ic">🏫</span>Universitet amaliyotni nazorat qilolmaydi</h3><p>Talabalarning amaliy faoliyati hujjatlarda emas, raqamlarda ko'rinishi kerak.</p><div class="arrow-line">→ Raqamli monitoring</div></div>
+      <div class="card problem-card reveal"><h3><span class="ic">💸</span>Talaba daromad topolmaydi</h3><p>O'qish paytida ishlash imkoniyati cheklangan va noaniq.</p><div class="arrow-line">→ Pullik loyihalar</div></div>
+      <div class="card problem-card reveal"><h3><span class="ic">📉</span>Kompaniya yangi xodim topishda qiynaladi</h3><p>Ishga qabul qilish qimmat va sekin. Xato tanlov narxi katta.</p><div class="arrow-line">→ Talantlarni saralash tizimi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="qanday" style="background:color-mix(in srgb,var(--brand) 4%,var(--bg))">
+  <div class="wrap">
+    <span class="eyebrow">Qanday ishlaydi</span>
+    <h2>Beshta bosqichda: tajriba → tasdiqlangan ko'nikma → daromad → ish</h2>
+    <div class="grid g5 steps" style="margin-top:32px">
+      <div class="card step reveal"><h3>Talaba</h3><p>Ro'yxatdan o'tadi, yo'nalishi va ko'nikmalarini kiritadi.</p></div>
+      <div class="card step reveal"><h3>Moslashtirish</h3><p>Platforma talabani mos loyiha va kompaniya bilan bog'laydi.</p></div>
+      <div class="card step reveal"><h3>Real loyiha</h3><p>Talaba kompaniyaning haqiqiy topshirig'ini bajaradi.</p></div>
+      <div class="card step reveal"><h3>Baholash</h3><p>Kompaniya natijani tasdiqlaydi, talaba tavsiyanoma va portfolio oladi.</p></div>
+      <div class="card step reveal"><h3>Ishga joylashish</h3><p>Eng yaxshi natija ko'rsatgan talabaga ish yoki keyingi loyiha taklif qilinadi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETPLACE -->
+<section id="loyihalar">
+  <div class="wrap">
+    <span class="eyebrow">Real loyihalar bozori</span>
+    <h2>Kompaniyalar muammosini joylaydi, talabalar jamoa bo'lib hal qiladi</h2>
+    <p class="lead">Quyidagi namunaviy loyihalar — turizm yo'nalishidagi sinov bozoridan olingan. Filtrdan foydalaning.</p>
+    <div class="filters" id="filters">
+      <button class="chip active" data-f="all">Barchasi</button>
+      <button class="chip" data-f="marketing">Marketing</button>
+      <button class="chip" data-f="tourism">Turizm</button>
+      <button class="chip" data-f="analytics">Tahlil</button>
+      <button class="chip" data-f="it">Raqamli yechim</button>
+    </div>
+    <div class="grid g3" id="projects">
+      <div class="card project" data-cat="marketing"><span class="tag">Marketing</span><h3>Mehmonxonaga ijtimoiy tarmoqdan mijoz jalb qilish</h3><p>Kontent strategiyasi, reklama rejasi va raqobatchilar tahlili.</p><div class="meta">3 talaba · 4 hafta · Haq to'lanadi</div><button class="btn btn-ghost" onclick="openModal('project','Mehmonxonaga mijoz jalb qilish')">Ariza yuborish</button></div>
+      <div class="card project" data-cat="tourism"><span class="tag">Turizm</span><h3>Yangi turpaket yaratish</h3><p>Maqsadli auditoriya, marshrut va narx tahlili, sotuv rejasi.</p><div class="meta">2–3 talaba · 3 hafta · Haq to'lanadi</div><button class="btn btn-ghost" onclick="openModal('project','Yangi turpaket yaratish')">Ariza yuborish</button></div>
+      <div class="card project" data-cat="analytics"><span class="tag">Tahlil</span><h3>Mijozlarni qayta jalb qilish (CRM)</h3><p>Mijozlar bazasini tahlil qilish va sodiqlik dasturi taklifi.</p><div class="meta">3 talaba · 4 hafta · Haq to'lanadi</div><button class="btn btn-ghost" onclick="openModal('project','CRM va sodiqlik loyihasi')">Ariza yuborish</button></div>
+      <div class="card project" data-cat="it"><span class="tag">Raqamli yechim</span><h3>Ko'p tilli turistik xizmat yechimi</h3><p>Xorijiy turistlar uchun tarjima va aloqa yo'llarini tavsiflash.</p><div class="meta">2 talaba · 2 hafta · Haq to'lanadi</div><button class="btn btn-ghost" onclick="openModal('project','Ko\'p tilli xizmat yechimi')">Ariza yuborish</button></div>
+      <div class="card project" data-cat="tourism"><span class="tag">Turizm</span><h3>Gidlar bazasi va bron tizimi</h3><p>Gidlarni saralash, bazani tuzish va bron jarayonini soddalashtirish.</p><div class="meta">3 talaba · 4 hafta · Haq to'lanadi</div><button class="btn btn-ghost" onclick="openModal('project','Gidlar bazasi va bron tizimi')">Ariza yuborish</button></div>
+      <div class="card project" data-cat="marketing"><span class="tag">Marketing</span><h3>Hududiy turizm targ'iboti</h3><p>Tanlangan hudud uchun kontent va reklama kampaniyasi.</p><div class="meta">3 talaba · 3 hafta · Haq to'lanadi</div><button class="btn btn-ghost" onclick="openModal('project','Hududiy turizm targ\'iboti')">Ariza yuborish</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE -->
+<section style="padding-top:0">
+  <div class="wrap case">
+    <div>
+      <span class="eyebrow">Birinchi sinov: Samarqand</span>
+      <h2>Bitta mehmonxona, uchta talaba, bitta aniq natija</h2>
+      <p class="lead">Buyurtmachi ijtimoiy tarmoqlardan yetarli mijoz ololmayotgan mehmonxona. Talabalar jamoasi tayyor marketing loyihasini tayyorlaydi.</p>
+      <p class="note">Bu namunaviy stsenariy. Haqiqiy buyurtmachi bilan kelishuv bo'lgandan keyin yangilanadi.</p>
+    </div>
+    <div class="card">
+      <h3>Jarayon</h3>
+      <ol>
+        <li>Mehmonxona muammosi va byudjeti platformada e'lon qilinadi.</li>
+        <li>3 nafar talaba jamoasi tanlanadi va shartnoma tuziladi.</li>
+        <li>Marketing tahlili, kontent strategiyasi va reklama rejasi tayyorlanadi.</li>
+        <li>Mehmonxona natijani baholaydi va to'lovni amalga oshiradi.</li>
+        <li>Talabalar haq, portfolio va tavsiyanoma oladi.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Kimlar uchun</span>
+    <h2>Uch tomon, bitta ekotizim</h2>
+    <div class="grid g3" style="margin-top:28px">
+      <div class="card aud reveal"><h3><span>🎓</span>Talabalar</h3><ul><li>Real loyihalarda tajriba</li><li>Pullik topshiriqlar</li><li>Raqamli portfolio</li><li>Mentorlik va ishga joylashish</li></ul></div>
+      <div class="card aud reveal"><h3><span>🏢</span>Kompaniyalar</h3><ul><li>Biznes muammolariga tezkor yechim</li><li>Yosh mutaxassislarni oldindan sinash</li><li>Tekshirilgan portfolio asosida tanlov</li><li>Obuna va komissiya asosidagi xizmat</li></ul></div>
+      <div class="card aud reveal"><h3><span>🏛️</span>Universitetlar</h3><ul><li>Amaliyotni raqamli nazorat qilish</li><li>Natijalar bo'yicha hisobotlar</li><li>Bitiruvchilarning ish bilan ta'minlanishi</li><li>Karyera markazlari uchun boshqaruv paneli</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITORS -->
+<section id="raqobat" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Raqobat</span>
+    <h2>Bozorda o'xshash loyihalar bor. Farq — loyiha tizimida.</h2>
+    <p class="lead">Ko'pchilik platformalar vakansiya va ariza yig'adi. TALENTBRIDGE esa talabani real biznes muammosini hal qilishga jalb qiladi.</p>
+    <div class="table-wrap" style="margin-top:28px">
+      <table>
+        <thead><tr><th>Mezon</th><th>CareerEdu</th><th>Uintern</th><th>EduPlus</th><th>TALENTBRIDGE</th></tr></thead>
+        <tbody>
+          <tr><td>Vakansiya va amaliyot</td><td>Ha</td><td>Ha</td><td>Ha</td><td class="hl">Ha</td></tr>
+          <tr><td>Tekshirilgan kompaniyalar</td><td>—</td><td>Ha</td><td>—</td><td class="hl">Ha</td></tr>
+          <tr><td>Real biznes loyihasi, jamoaviy ish</td><td>—</td><td>—</td><td>—</td><td class="hl">Ha</td></tr>
+          <tr><td>Natija asosida portfolio va reyting</td><td>—</td><td>—</td><td>—</td><td class="hl">Ha</td></tr>
+          <tr><td>Universitet uchun monitoring paneli</td><td>—</td><td>—</td><td>Qisman</td><td class="hl">Ha</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Raqobatchilar bo'yicha jadval umumiy tavsifga asoslangan. Har bir platformaning hozirgi imkoniyatlarini investor oldidan qayta tekshiring.</p>
+  </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section id="biznes" style="background:color-mix(in srgb,var(--brand-2) 5%,var(--bg))">
+  <div class="wrap">
+    <span class="eyebrow">Biznes model</span>
+    <h2>Daromad manbalari</h2>
+    <p class="lead">Daromad uch tomondan keladi: kompaniya obunasi, loyiha komissiyasi va universitet shartnomalari.</p>
+    <div class="table-wrap" style="margin-top:28px">
+      <table>
+        <thead><tr><th>Daromad manbai</th><th>To'lovchi</th></tr></thead>
+        <tbody>
+          <tr><td>Kompaniya obunasi</td><td>Korxonalar</td></tr>
+          <tr><td>Muvaffaqiyatli ishga joylashtirish uchun haq</td><td>Ish beruvchi</td></tr>
+          <tr><td>Real loyiha bajarilishidan komissiya</td><td>Buyurtmachi</td></tr>
+          <tr><td>Universitet uchun boshqaruv tizimi</td><td>Universitet</td></tr>
+          <tr><td>Korporativ trening va mentorlik</td><td>Kompaniya</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:36px">Faraziy oylik model (hisob-kitob uchun misol)</h3>
+    <div class="table-wrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Xizmat</th><th>Hisob</th><th>Faraziy tushum</th></tr></thead>
+        <tbody>
+          <tr><td>Kompaniya obunasi</td><td>20 × 500 000 so'm</td><td>10 mln so'm</td></tr>
+          <tr><td>Loyiha komissiyasi</td><td>10 × 1 mln so'm</td><td>10 mln so'm</td></tr>
+          <tr><td>Universitet shartnomalari</td><td>2 × 2 mln so'm</td><td>4 mln so'm</td></tr>
+          <tr><td><b>Jami (yalpi tushum)</b></td><td></td><td class="hl">24 mln so'm / oy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Bu faraziy hisob-kitob, bozor statistikasi emas. Yalpi tushumdan ish haqi, texnik xizmat, marketing va soliqlar ayrilmagan.</p>
+  </div>
+</section>
+
+<!-- INVESTOR -->
+<section id="investor" class="invest">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#5eead4">Investor uchun</span>
+    <h2 style="color:#fff">Nega aynan endi?</h2>
+    <p class="lead">Katta yoshlar segmenti, kengayadigan model va isbotlangan daromad. Investorni faqat auditoriya emas, balki takroriy to'lov qiziqtiradi.</p>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card reveal"><h3 style="color:#fff">Takroriy daromad</h3><p>Kompaniya obunasi va har bir loyiha uchun komissiya oylik tushum asosini tashkil etadi.</p></div>
+      <div class="card reveal"><h3 style="color:#fff">Uzoq muddatli shartnomalar</h3><p>Universitetlar bilan boshqaruv tizimi bo'yicha yillik shartnomalar.</p></div>
+      <div class="card reveal"><h3 style="color:#fff">Kengayish imkoniyati</h3><p>Turizmdan boshlab barcha sohalar va hududlarga o'tish. Model bir xil qoladi.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card">
+        <h3 style="color:#fff">Yo'l xaritasi progressi (MVP tayyorlash)</h3>
+        <p>Tayyorlik darajasi (namuna):</p>
+        <div class="progress"><div data-w="35"></div></div>
+        <p class="note" style="color:#7c8aa5">Haqiqiy holatga qarab yangilang.</p>
+      </div>
+      <div class="card">
+        <h3 style="color:#fff">Grant va qo'llab-quvvatlash</h3>
+        <p>MVP Grant, R&amp;D Voucher va Incubation kabi dasturlar mavjud. Bular kafolatlangan moliyalashtirish emas. Har bir dastur shartlari alohida tekshirilishi kerak.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM MODULES -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Platforma tarkibi</span>
+    <h2>MVP modullari</h2>
+    <p class="lead">Birinchi versiyada asosiy 10 ta bo'lim. Murakkab mobil ilova shart emas: web-platforma yetarli.</p>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card mod reveal"><div class="num">🧑‍🎓</div><div><h3>Student Dashboard</h3><p>Talabaning shaxsiy kabineti</p></div></div>
+      <div class="card mod reveal"><div class="num">🏢</div><div><h3>Company Dashboard</h3><p>Kompaniyaning buyurtmalari</p></div></div>
+      <div class="card mod reveal"><div class="num">🛒</div><div><h3>Project Marketplace</h3><p>Real loyihalar bozori</p></div></div>
+      <div class="card mod reveal"><div class="num">🏫</div><div><h3>Internship Center</h3><p>Amaliyot imkoniyatlari</p></div></div>
+      <div class="card mod reveal"><div class="num">🧪</div><div><h3>Skill Assessment</h3><p>Ko'nikmalarni amaliy topshiriq orqali tekshirish</p></div></div>
+      <div class="card mod reveal"><div class="num">📁</div><div><h3>Digital Portfolio</h3><p>Ishlar, natijalar va tavsiyanomalar</p></div></div>
+      <div class="card mod reveal"><div class="num">🎯</div><div><h3>Career Matching</h3><p>Ishga moslashtirish tizimi</p></div></div>
+      <div class="card mod reveal"><div class="num">🎓</div><div><h3>University Panel</h3><p>Universitet nazorati</p></div></div>
+      <div class="card mod reveal"><div class="num">📊</div><div><h3>Analytics</h3><p>Natijalar va hisobotlar</p></div></div>
+      <div class="card mod reveal"><div class="num">🔐</div><div><h3>Xavfsizlik va shartnomalar</h3><p>Pullik loyihalarda haq, muddat va hajm oldindan kelishiladi</p></div></div>
+    </div>
+    <p class="note">Muhim: platforma talabalarni bepul mehnatga jalb qilish vositasi bo'lmaydi. Amaliyot tegishli ta'lim va mehnat qoidalariga muvofiq tashkil etiladi.</p>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="reja" style="background:color-mix(in srgb,var(--brand) 4%,var(--bg))">
+  <div class="wrap">
+    <span class="eyebrow">Birinchi 90 kun</span>
+    <h2>Yo'l xaritasi</h2>
+    <div class="timeline" style="margin-top:32px">
+      <div class="tl"><small>1–15-kun</small><h3>Muammoni tasdiqlash</h3><p>30 nafar talaba, 15 ta kompaniya va 3 ta universitet bilan suhbat.</p></div>
+      <div class="tl"><small>16–30-kun</small><h3>Hamkorlik</h3><p>5 ta mehmonxona, 5 ta turistik firma va 2 ta universitet bilan sinov loyihalari.</p></div>
+      <div class="tl"><small>31–50-kun</small><h3>MVP yaratish</h3><p>Talaba va kompaniya kabineti, loyiha e'lon qilish, ariza va baholash.</p></div>
+      <div class="tl"><small>51–75-kun</small><h3>Amaliy sinov</h3><p>50 nafar talaba va 10 ta kompaniya bilan real loyihalar.</p></div>
+      <div class="tl"><small>76–90-kun</small><h3>Natijalarni isbotlash</h3><p>Pullik loyihalar, takroriy buyurtmalar, talabalar daromadi va ishga joylashish ko'rsatkichlari.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="boglanish">
+  <div class="wrap form-wrap">
+    <div>
+      <span class="eyebrow">Bog'lanish</span>
+      <h2>Birgalikda boshlaymizmi?</h2>
+      <p class="lead">Talaba, kompaniya, universitet yoki investor bo'lsangiz — ariza qoldiring. Ma'lumotlaringiz faqat aloqa uchun ishlatiladi.</p>
+      <div class="card" style="margin-top:24px">
+        <h3>Ekotizim</h3>
+        <p style="margin:0;color:var(--muted)">TALENTBRIDGE · SkillProof AI · SolveMarket · UniLab · StudentGig</p>
+      </div>
+    </div>
+    <div class="card">
+      <form id="contactForm" novalidate>
+        <label>Ism-familiya *<input name="name" required maxlength="80" placeholder="Masalan: Ali Valiyev"></label>
+        <label>Telefon yoki Telegram *<input name="contact" required maxlength="60" placeholder="+998 __ ___ __ __"></label>
+        <label>Siz kimsiz? *
+          <select name="role" required>
+            <option value="">Tanlang</option>
+            <option value="student">Talaba</option>
+            <option value="company">Kompaniya</option>
+            <option value="university">Universitet</option>
+            <option value="investor">Investor</option>
+            <option value="other">Boshqa</option>
+          </select>
+        </label>
+        <label>Xabar<textarea name="message" maxlength="600" placeholder="Qisqacha yozing"></textarea></label>
+        <button class="btn btn-primary" type="submit">Yuborish</button>
+        <div class="msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink)">TALENT<span style="color:var(--brand)">BRIDGE</span></b> · Talaba — Universitet — Biznes — Investor</div>
+    <div>© <span id="year"></span> TALENTBRIDGE. Barcha huquqlar himoyalangan.</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" aria-label="Yopish" onclick="closeModal()">×</button>
+    <h3 id="modalTitle">Ariza</h3>
+    <p class="lead" id="modalText" style="font-size:15px"></p>
+    <form id="appForm" novalidate>
+      <label>Ism-familiya *<input name="name" required maxlength="80"></label>
+      <label>Telefon yoki Telegram *<input name="contact" required maxlength="60"></label>
+      <label>Izoh<textarea name="note" maxlength="400" placeholder="Tajriba, ko'nikmalar yoki savollaringiz"></textarea></label>
+      <button class="btn btn-primary" type="submit">Arizani yuborish</button>
+      <div class="msg" id="appMsg"></div>
+    </form>
+  </div>
+</div>
+
+<script>
+// Yil
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobil menyu: havola bosilganda yopiladi
+document.querySelectorAll('.nav ul a').forEach(a => a.addEventListener('click', () => document.querySelector('.nav ul').classList.remove('open')));
+
+// Raqamlarni animatsiya bilan ko'rsatish
+function animateCounts(){
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.dec || '0', 10);
+    const suffix = el.dataset.suffix || '';
+    const start = performance.now();
+    const dur = 1400;
+    function step(t){
+      const p = Math.min((t - start) / dur, 1);
+      const v = target * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(dec).replace(/\.00$/, '') + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+// Scroll animatsiyalari
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if (e.target.querySelector && e.target.querySelector('[data-w]')) {
+      e.target.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
+    }
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.reveal, .invest .card').forEach(el => io.observe(el));
+const cntIo = new IntersectionObserver(entries => {
+  if (entries.some(e => e.isIntersecting)) { animateCounts(); cntIo.disconnect(); }
+}, { threshold: 0.3 });
+cntIo.observe(document.querySelector('.stats'));
+const progIo = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w + '%'); progIo.disconnect(); } });
+}, { threshold: 0.3 });
+document.querySelectorAll('.progress').forEach(p => progIo.observe(p.parentElement));
+
+// Loyihalar filtri
+document.querySelectorAll('#filters .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#filters .chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.f;
+    document.querySelectorAll('#projects .project').forEach(card => {
+      card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
+    });
+  });
+});
+
+// Modal
+const modal = document.getElementById('modal');
+function openModal(type, projectName){
+  const titles = {
+    student: ["Talaba sifatida qo'shilish", "Ro'yxatdan o'tgach, sizga mos loyiha va amaliyot takliflari yuboriladi."],
+    company: ["Kompaniya sifatida loyiha joylash", "Biznes muammongizni yozing, jamoamiz siz bilan bog'lanadi."],
+    project: ["Loyihaga ariza", "Loyiha: " + (projectName || '')]
+  };
+  const [t, txt] = titles[type] || titles.student;
+  document.getElementById('modalTitle').textContent = t;
+  document.getElementById('modalText').textContent = txt;
+  document.getElementById('appForm').dataset.type = type;
+  document.getElementById('appForm').dataset.project = projectName || '';
+  document.getElementById('appMsg').className = 'msg';
+  modal.classList.add('open');
+  setTimeout(() => document.querySelector('#appForm input').focus(), 50);
+}
+function closeModal(){ modal.classList.remove('open'); }
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Ma'lumotni saqlash (brauzerda, xavfsiz tekshiruv bilan)
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyVcg5ZW1TRswQShzmiNwrMji14PaiL3Lbd3WzCDZHLoy7hRmB_uirNEC9hbWp_3Qu9/exec';
+
+function saveLead(data){
+  try {
+    fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(data)
+    });
+  } catch (err) { /* jim turamiz */ }
+  try {
+    const list = JSON.parse(localStorage.getItem('tb_leads') || '[]');
+    list.push({ ...data, at: new Date().toISOString() });
+    localStorage.setItem('tb_leads', JSON.stringify(list));
+    return true;
+  } catch (err) { return false; }
+}
+function validate(form){
+  const bad = [...form.querySelectorAll('[required]')].find(f => !f.value.trim());
+  return bad ? bad : null;
+}
+function showMsg(el, text, ok){
+  el.textContent = text;
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+}
+
+document.getElementById('appForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  const msg = document.getElementById('appMsg');
+  const miss = validate(form);
+  if (miss) { showMsg(msg, "Iltimos, majburiy maydonlarni to'ldiring.", false); miss.focus(); return; }
+  const fd = new FormData(form);
+  saveLead({ kind: form.dataset.type, project: form.dataset.project, name: fd.get('name'), contact: fd.get('contact'), note: fd.get('note') || '' });
+  showMsg(msg, "Rahmat! Arizangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.", true);
+  form.reset();
+  setTimeout(closeModal, 1800);
+});
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  const msg = document.getElementById('formMsg');
+  const miss = validate(form);
+  if (miss) { showMsg(msg, "Iltimos, majburiy maydonlarni to'ldiring.", false); miss.focus(); return; }
+  const fd = new FormData(form);
+  saveLead({ kind: 'contact', role: fd.get('role'), name: fd.get('name'), contact: fd.get('contact'), note: fd.get('message') || '' });
+  showMsg(msg, "Xabaringiz qabul qilindi. Rahmat!", true);
+  form.reset();
+});
+</script>
+</body>
+</html>
