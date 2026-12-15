@@ -167,6 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
+<script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit" async defer></script>
 </head>
 <body>
 
@@ -447,6 +448,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
           </select>
         </label>
         <label>Xabar<textarea name="message" maxlength="600" placeholder="Qisqacha yozing"></textarea></label>
+        <div id="contactCaptcha" style="margin:4px 0"></div>
         <button class="btn btn-primary" type="submit">Yuborish</button>
         <div class="msg" id="formMsg"></div>
       </form>
@@ -473,6 +475,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <label>Ism-familiya *<input name="name" required maxlength="80"></label>
       <label>Telefon yoki Telegram *<input name="contact" required maxlength="60"></label>
       <label>Izoh<textarea name="note" maxlength="400" placeholder="Tajriba, ko'nikmalar yoki savollaringiz"></textarea></label>
+      <div id="appCaptcha" style="margin:4px 0"></div>
       <button class="btn btn-primary" type="submit">Arizani yuborish</button>
       <div class="msg" id="appMsg"></div>
     </form>
@@ -552,6 +555,10 @@ function openModal(type, projectName){
   document.getElementById('appForm').dataset.project = projectName || '';
   document.getElementById('appMsg').className = 'msg';
   modal.classList.add('open');
+  if (typeof grecaptcha !== 'undefined') {
+    if (capApp === null) capApp = grecaptcha.render('appCaptcha', { sitekey: SITE_KEY });
+    else grecaptcha.reset(capApp);
+  }
   setTimeout(() => document.querySelector('#appForm input').focus(), 50);
 }
 function closeModal(){ modal.classList.remove('open'); }
@@ -560,6 +567,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 
 // Ma'lumotni saqlash (brauzerda, xavfsiz tekshiruv bilan)
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyVcg5ZW1TRswQShzmiNwrMji14PaiL3Lbd3WzCDZHLoy7hRmB_uirNEC9hbWp_3Qu9/exec';
+const SITE_KEY = '6Ld-fUguAAAAAFB82dzBKk4z8kJWRGRLTXsO_AAX';
+let capContact = null, capApp = null;
+function onRecaptchaLoad(){
+  capContact = grecaptcha.render('contactCaptcha', { sitekey: SITE_KEY });
+}
 
 function saveLead(data){
   try {
@@ -579,7 +591,12 @@ function saveLead(data){
 }
 function validate(form){
   const bad = [...form.querySelectorAll('[required]')].find(f => !f.value.trim());
-  return bad ? bad : null;
+  if (bad) return bad;
+  const w = form.id === 'contactForm' ? capContact : capApp;
+  if (typeof grecaptcha === 'undefined' || w === null || !grecaptcha.getResponse(w)) {
+    return { focus(){ alert("Iltimos, \"Я не робот\" katakchasini belgilang."); } };
+  }
+  return null;
 }
 function showMsg(el, text, ok){
   el.textContent = text;
@@ -593,7 +610,8 @@ document.getElementById('appForm').addEventListener('submit', e => {
   const miss = validate(form);
   if (miss) { showMsg(msg, "Iltimos, majburiy maydonlarni to'ldiring.", false); miss.focus(); return; }
   const fd = new FormData(form);
-  saveLead({ kind: form.dataset.type, project: form.dataset.project, name: fd.get('name'), contact: fd.get('contact'), note: fd.get('note') || '' });
+  saveLead({ kind: form.dataset.type, project: form.dataset.project, name: fd.get('name'), contact: fd.get('contact'), note: fd.get('note') || '', captcha: grecaptcha.getResponse(capApp) });
+  grecaptcha.reset(capApp);
   showMsg(msg, "Rahmat! Arizangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.", true);
   form.reset();
   setTimeout(closeModal, 1800);
@@ -606,7 +624,8 @@ document.getElementById('contactForm').addEventListener('submit', e => {
   const miss = validate(form);
   if (miss) { showMsg(msg, "Iltimos, majburiy maydonlarni to'ldiring.", false); miss.focus(); return; }
   const fd = new FormData(form);
-  saveLead({ kind: 'contact', role: fd.get('role'), name: fd.get('name'), contact: fd.get('contact'), note: fd.get('message') || '' });
+  saveLead({ kind: 'contact', role: fd.get('role'), name: fd.get('name'), contact: fd.get('contact'), note: fd.get('message') || '', captcha: grecaptcha.getResponse(capContact) });
+  grecaptcha.reset(capContact);
   showMsg(msg, "Xabaringiz qabul qilindi. Rahmat!", true);
   form.reset();
 });
