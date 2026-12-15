@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALENTBRIDGE — Dizayner uchun brif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-callout: #eff6ff;
+      --bg-warn: #fffbeb;
+      --bg-danger: #fef2f2;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-teal: #0ea5a4;
+      --accent-amber: #f59e0b;
+      --badge-info-bg: #dbeafe;
+      --badge-info-text: #1e40af;
+      --badge-warn-bg: #fef3c7;
+      --badge-warn-text: #92400e;
+      --badge-ok-bg: #dcfce7;
+      --badge-ok-text: #166534;
+      --badge-err-bg: #fee2e2;
+      --badge-err-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0b1120;
+        --bg-surface: #111827;
+        --bg-subtle: #1e293b;
+        --bg-callout: rgba(37, 99, 235, 0.14);
+        --bg-warn: rgba(245, 158, 11, 0.14);
+        --bg-danger: rgba(239, 68, 68, 0.14);
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border-color: #263349;
+        --accent-blue: #3b82f6;
+        --accent-blue-hover: #60a5fa;
+        --accent-teal: #14b8a6;
+        --accent-amber: #fbbf24;
+        --badge-info-bg: rgba(59, 130, 246, 0.2);
+        --badge-info-text: #93c5fd;
+        --badge-warn-bg: rgba(245, 158, 11, 0.2);
+        --badge-warn-text: #fcd34d;
+        --badge-ok-bg: rgba(34, 197, 94, 0.2);
+        --badge-ok-text: #86efac;
+        --badge-err-bg: rgba(239, 68, 68, 0.2);
+        --badge-err-text: #fca5a5;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 32px 24px 80px;
+      }
+    }
+
+    /* Header / Hero */
+    .brief-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .brief-header {
+        padding: 36px 40px;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .logo-wordmark span {
+      color: var(--accent-blue);
+    }
+
+    .doc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .brief-title {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    @media (min-width: 768px) {
+      .brief-title {
+        font-size: 36px;
+      }
+    }
+
+    .brief-subtitle {
+      margin: 0 0 20px;
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 70ch;
+    }
+
+    .core-idea {
+      padding: 14px 18px;
+      border-left: 4px solid var(--accent-teal);
+      background: var(--bg-subtle);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Quick TOC */
+    .toc-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 28px;
+      scrollbar-width: thin;
+    }
+
+    .toc-nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toc-nav a:hover,
+    .toc-nav a:focus-visible {
+      color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      outline: none;
+    }
+
+    /* Sections */
+    section.brief-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      section.brief-section {
+        padding: 32px 36px;
+        margin-bottom: 24px;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-callout);
+      color: var(--accent-blue);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 768px) {
+      .section-head h2 {
+        font-size: 23px;
+      }
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--text-secondary);
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin: 16px 0;
+      border: 1px solid transparent;
+    }
+
+    .callout-info {
+      background: var(--bg-callout);
+      border-color: rgba(37, 99, 235, 0.25);
+      color: var(--text-primary);
+    }
+
+    .callout-warn {
+      background: var(--bg-warn);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--text-primary);
+    }
+
+    .callout-danger {
+      background: var(--bg-danger);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: var(--text-primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    .swatch-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .swatch-color {
+      height: 56px;
+      width: 100%;
+    }
+
+    .swatch-meta {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .swatch-meta strong {
+      display: block;
+      color: var(--text-primary);
+    }
+
+    .swatch-meta span {
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    /* Screens Grid */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .screens-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .screen-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      background: var(--bg-page);
+    }
+
+    .screen-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--accent-blue);
+    }
+
+    .screen-card ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+
+    .screen-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Badges */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge-info {
+      background: var(--badge-info-bg);
+      color: var(--badge-info-text);
+    }
+
+    .badge-warn {
+      background: var(--badge-warn-bg);
+      color: var(--badge-warn-text);
+    }
+
+    .badge-ok {
+      background: var(--badge-ok-bg);
+      color: var(--badge-ok-text);
+    }
+
+    .badge-err {
+      background: var(--badge-err-bg);
+      color: var(--badge-err-text);
+    }
+
+    /* Flow Lines */
+    .flow-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .flow-role {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .flow-steps {
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Budget Fill Line */
+    .budget-line {
+      display: inline-block;
+      min-width: 140px;
+      border-bottom: 2px dashed var(--text-muted);
+      padding: 0 6px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .checklist {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .brief-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brief-header">
+      <div class="brand-row">
+        <a href="#sec-1" class="logo-lockup" aria-label="TALENTBRIDGE bosh sahifa">
+          <div class="logo-mark" aria-hidden="true">TB</div>
+          <div class="logo-wordmark">TALENT<span>BRIDGE</span></div>
+        </a>
+        <span class="doc-tag">Dizayner uchun texnik va ijodiy brif</span>
+      </div>
+      <h1 class="brief-title">TALENTBRIDGE — Dizayner uchun brif</h1>
+      <p class="brief-subtitle">
+        Talabalarni real kompaniya loyihalari bilan bog'lovchi raqamli platformaning UI/UX dizayni, dizayn tizimi va prototipini yaratish bo'yicha rasmiy topshiriq.
+      </p>
+      <div class="core-idea">
+        Asosiy g'oya: nazariyadan amaliyotga, tajribadan ishga.
+      </div>
+    </header>
+
+    <nav class="toc-nav" aria-label="Bo'limlar bo'yicha tezkor o'tish">
+      <a href="#sec-1">1. Loyiha</a>
+      <a href="#sec-2">2. Maqsad</a>
+      <a href="#sec-3">3. Auditoriya</a>
+      <a href="#sec-4">4. Brend</a>
+      <a href="#sec-5">5. Ekranlar</a>
+      <a href="#sec-6">6. Holatlar</a>
+      <a href="#sec-7">7. Oqimlar</a>
+      <a href="#sec-8">8. Texnik</a>
+      <a href="#sec-9">9. Fayllar</a>
+      <a href="#sec-10">10. Taqiqlar</a>
+      <a href="#sec-11">11. Jadval</a>
+      <a href="#sec-12">12. Byudjet</a>
+      <a href="#sec-13">13. Mezonlar</a>
+      <a href="#sec-14">14. Komponentlar</a>
+    </nav>
+
+    <main>
+      <!-- 1. Loyiha haqida -->
+      <section id="sec-1" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">1</span>
+          <h2>Loyiha haqida</h2>
+        </div>
+        <p>
+          <strong>TALENTBRIDGE</strong> talabalarni real kompaniya loyihalari bilan bog'lovchi raqamli platforma. Talaba amaliy tajriba va haq oladi, kompaniya tayyor natija oladi, universitet amaliyotni raqamli nazorat qiladi.
+        </p>
+        <p>
+          <strong>Asosiy g'oya:</strong> nazariyadan amaliyotga, tajribadan ishga.
+        </p>
+        <p>
+          <strong>Hozirgi holat:</strong> tayyor landing sahifa va ishlaydigan prototip (<code>platform.html</code>). Dizayn tizimi ham shu fayldagi CSS tokenlardan boshlansin.
+        </p>
+      </section>
+
+      <!-- 2. Maqsad -->
+      <section id="sec-2" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">2</span>
+          <h2>Maqsad</h2>
+        </div>
+        <ul>
+          <li>Talaba <strong>3 daqiqada</strong> profil to'ldirib, birinchi arizasini yuborishi.</li>
+          <li>Kompaniya <strong>5 daqiqada</strong> loyiha joylashi.</li>
+          <li>Universitet bir qarashda amaliyot holatini ko'rishi.</li>
+          <li>Investor sayt orqali platformaning ishonchli va professional ekanini his qilishi.</li>
+        </ul>
+      </section>
+
+      <!-- 3. Auditoriya -->
+      <section id="sec-3" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">3</span>
+          <h2>Auditoriya</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Guruh</th>
+                <th>Yoshi</th>
+                <th>Qurilma</th>
+                <th>Asosiy istak</th>
+                <th>Asosiy xavf</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Talaba</strong></td>
+                <td>17–24</td>
+                <td>Asosan telefon</td>
+                <td>Tajriba, pul, portfolio</td>
+                <td>Ishonchsizlik, ko'p matn</td>
+              </tr>
+              <tr>
+                <td><strong>Kompaniya</strong></td>
+                <td>Rahbar, HR, marketing</td>
+                <td>Kompyuter</td>
+                <td>Tez topish, sifatli natija</td>
+                <td>Vaqt yo'qligi</td>
+              </tr>
+              <tr>
+                <td><strong>Universitet</strong></td>
+                <td>Karyera markazi xodimi</td>
+                <td>Kompyuter</td>
+                <td>Hisobot, nazorat</td>
+                <td>Murakkab tizim</td>
+              </tr>
+              <tr>
+                <td><strong>Admin</strong></td>
+                <td>Platforma jamoasi</td>
+                <td>Kompyuter</td>
+                <td>Tezkor tekshiruv</td>
+                <td>Xatolar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout-info">
+          <strong>Muhim:</strong> talabalar asosan telefondan foydalanadi. Dizayn avval telefon uchun, keyin kompyuter uchun bo'lsin.
+        </div>
+      </section>
+
+      <!-- 4. Brend -->
+      <section id="sec-4" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">4</span>
+          <h2>Brend</h2>
+        </div>
+        <ul>
+          <li><strong>Ohang:</strong> ishonchli, do'stona, professional. Keraksiz hayajon va "tezda boy bo'ling" uslubi yo'q.</li>
+          <li><strong>Qadriyatlar:</strong> adolat (bepul ish yo'q), tajriba, shaffoflik.</li>
+          <li><strong>Ranglar:</strong> asosiy ko'k (<code>#2563eb</code>), ikkinchi firuza (<code>#0ea5a4</code>), urg'u sariq (<code>#f59e0b</code>). Yangi palitra taklif qilishingiz mumkin, lekin tokenlar tizimiga mos bo'lsin.</li>
+          <li><strong>Shriftlar:</strong> kirill va lotin harflarini to'liq qo'llab-quvvatlaydigan, Google Fonts dagi shrift. Sarlavha va matn uchun bitta oila yetarli.</li>
+          <li><strong>Logotip:</strong> "TALENTBRIDGE" so'zi, "BRIDGE" qismi ko'k rangda. Kichik belgi (TB) ham kerak.</li>
+          <li><strong>Ikonkalar:</strong> bir uslubda, bir qalinlikda (outline yoki filled, faqat bittasi).</li>
+        </ul>
+        <div class="swatch-grid" aria-label="Asosiy rang namunalari">
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #2563eb;"></div>
+            <div class="swatch-meta">
+              <strong>Asosiy ko'k</strong>
+              <span>#2563eb</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #0ea5a4;"></div>
+            <div class="swatch-meta">
+              <strong>Ikkinchi firuza</strong>
+              <span>#0ea5a4</span>
+            </div>
+          </div>
+          <div class="swatch-card">
+            <div class="swatch-color" style="background: #f59e0b;"></div>
+            <div class="swatch-meta">
+              <strong>Urg'u sariq</strong>
+              <span>#f59e0b</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Ekranlar ro'yxati -->
+      <section id="sec-5" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">5</span>
+          <h2>Ekranlar ro'yxati</h2>
+        </div>
+        <div class="screens-grid">
+          <div class="screen-card">
+            <h3>Umumiy</h3>
+            <ol>
+              <li>Bosh sahifa (landing)</li>
+              <li>Loyihalar ro'yxati, filtr bilan</li>
+              <li>Loyiha tafsiloti</li>
+              <li>Kirish va ro'yxatdan o'tish (rol tanlash bilan)</li>
+              <li>Haqida, bog'lanish, maxfiylik, foydalanish shartlari</li>
+            </ol>
+          </div>
+          <div class="screen-card">
+            <h3>Talaba</h3>
+            <ol>
+              <li>Profil yaratish (3 qadam: ma'lumot, yo'nalish, ko'nikmalar)</li>
+              <li>Shaxsiy kabinet (arizalar, holatlar, tavsiyanomalar)</li>
+              <li>Portfolio sahifasi (bajargan loyihalar va baholar)</li>
+              <li>Ariza yuborish oynasi (xabar bilan)</li>
+            </ol>
+          </div>
+          <div class="screen-card">
+            <h3>Kompaniya</h3>
+            <ol>
+              <li>Ro'yxatdan o'tish va tasdiqlash holati</li>
+              <li>Yangi loyiha joylash (4 qadam: asosiy ma'lumot, vazifa, to'lov, ko'rib chiqish)</li>
+              <li>Kompaniya paneli: loyihalar va arizachilar</li>
+              <li>Talabani baholash va tavsiyanoma yozish</li>
+            </ol>
+          </div>
+          <div class="screen-card">
+            <h3>Universitet va Admin</h3>
+            <ol>
+              <li><strong>Universitet:</strong> Boshqaruv paneli (amaliyot holati, ko'rsatkichlar)</li>
+              <li><strong>Universitet:</strong> Talabalar ro'yxati va hisobot yuklab olish</li>
+              <li><strong>Admin:</strong> Tekshiruv navbati (yangi loyihalar va kompaniyalar)</li>
+              <li><strong>Admin:</strong> Foydalanuvchilarni boshqarish</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Har bir ekran uchun holatlar -->
+      <section id="sec-6" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">6</span>
+          <h2>Har bir ekran uchun holatlar</h2>
+        </div>
+        <p>Har bir ekran uchun quyidagilarni chizing:</p>
+        <ul>
+          <li><strong>Bo'sh holat:</strong> ma'lumot yo'q bo'lganda nima ko'rinadi, qanday keyingi qadam taklif qilinadi.</li>
+          <li><strong>Yuklanmoqda:</strong> skeleton yoki spinner.</li>
+          <li><strong>Xato:</strong> aniq matn va yechim ("Qayta urinib ko'ring" o'rniga "Internet ulanishini tekshiring").</li>
+          <li><strong>Muvaffaqiyat:</strong> tasdiqlash xabari.</li>
+        </ul>
+        <ul>
+          <li><strong>Tugmalar uchun:</strong> oddiy, hover, faol, o'chiq, yuklanmoqda.</li>
+          <li><strong>Forma maydonlari uchun:</strong> oddiy, fokus, xato, to'ldirilgan.</li>
+        </ul>
+        <h3>Holat yorliqlari (badge) uchun ranglar</h3>
+        <div class="badge-row">
+          <span class="badge badge-info">Yuborilgan: ko'k</span>
+          <span class="badge badge-warn">Tekshirilmoqda: sariq</span>
+          <span class="badge badge-ok">Qabul qilingan: yashil</span>
+          <span class="badge badge-err">Rad etilgan: qizil</span>
+        </div>
+      </section>
+
+      <!-- 7. Foydalanuvchi oqimlari -->
+      <section id="sec-7" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">7</span>
+          <h2>Foydalanuvchi oqimlari</h2>
+        </div>
+        <div class="flow-box">
+          <span class="flow-role">Talaba</span>
+          <p class="flow-steps">bosh sahifa → loyihalar → loyiha → profil yaratish → ariza yuborish → holatni kuzatish → baho va tavsiyanoma.</p>
+        </div>
+        <div class="flow-box">
+          <span class="flow-role">Kompaniya</span>
+          <p class="flow-steps">ro'yxatdan o'tish → tasdiqlash kutish → yangi loyiha → tekshiruv → arizalarni ko'rib chiqish → qabul → baholash.</p>
+        </div>
+        <div class="flow-box">
+          <span class="flow-role">Universitet</span>
+          <p class="flow-steps">kirish → ko'rsatkichlar → talabalar ro'yxati → hisobot.</p>
+        </div>
+      </section>
+
+      <!-- 8. Texnik talablar -->
+      <section id="sec-8" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">8</span>
+          <h2>Texnik talablar</h2>
+        </div>
+        <ul>
+          <li><strong>Telefon, planshet, kompyuter:</strong> mobile-first. <code>360px</code> dan <code>1440px</code> gacha.</li>
+          <li><strong>Kirish qulayligi:</strong> matn va fon kontrasti kamida WCAG AA. Klaviatura bilan boshqarish. Rasmlarda alt matn.</li>
+          <li><strong>Tillar:</strong> o'zbek (lotin), rus va ingliz. Matnlar uzunroq bo'lishini hisobga oling. Rus tili o'zbek tilidan ko'pincha uzunroq bo'ladi.</li>
+          <li><strong>Sahifa tezligi:</strong> rasmlar yengil bo'lsin. Keraksiz animatsiya yo'q.</li>
+          <li><strong>Qorong'i rejim:</strong> tokenlar orqali ikki rejim ham tayyor bo'lsin.</li>
+        </ul>
+      </section>
+
+      <!-- 9. Yetkazib beriladigan fayllar -->
+      <section id="sec-9" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">9</span>
+          <h2>Yetkazib beriladigan fayllar</h2>
+        </div>
+        <ol>
+          <li>
+            <strong>Figma fayli (ulashiladigan havola bilan):</strong>
+            <ul>
+              <li>Brend kitobi sahifasi (ranglar, shriftlar, logotip, ikonkalar)</li>
+              <li>Komponentlar kutubxonasi (tugmalar, maydonlar, kartochkalar, badge, jadval, modal, toast)</li>
+              <li>Barcha ekranlar, telefon va kompyuter variantlari</li>
+              <li>Holatlar (bo'sh, yuklanmoqda, xato, muvaffaqiyat)</li>
+              <li>Bosiladigan prototip (asosiy talaba va kompaniya oqimlari)</li>
+            </ul>
+          </li>
+          <li><strong>Dizayn tokenlari:</strong> ranglar, shriftlar, o'lchamlar, radius, soyalar. JSON yoki CSS o'zgaruvchilari ko'rinishida.</li>
+          <li><strong>Eksport fayllari:</strong> logotip (SVG, PNG, qora, oq), ikonkalar (SVG), Open Graph rasmi (1200×630).</li>
+          <li><strong>Qisqa qo'llanma:</strong> komponentlar qanday ishlatilishi va nomlash qoidalari.</li>
+        </ol>
+      </section>
+
+      <!-- 10. Taqiqlangan yondashuvlar -->
+      <section id="sec-10" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">10</span>
+          <h2>Taqiqlangan yondashuvlar</h2>
+        </div>
+        <div class="callout callout-danger">
+          <ul>
+            <li>Bepul ish yoki "tajriba uchun ishlang" degan xabar va vizual.</li>
+            <li>Soxta statistika, soxta sharhlar, soxta foydalanuvchi rasmlari.</li>
+            <li>Real odamlarning rasmi ularning ruxsatisiz.</li>
+            <li>Juda ko'p rang va shrift. Bitta asosiy, bitta urg'u rang yetarli.</li>
+            <li>Animatsiya bilan o'qishni qiyinlashtirish.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 11. Jadval va bosqichlar -->
+      <section id="sec-11" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">11</span>
+          <h2>Jadval va bosqichlar</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bosqich</th>
+                <th>Mazmuni</th>
+                <th>Muddat (taxmin)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>Brend asoslari, palitra, shrift</td>
+                <td>1 hafta</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td>Wireframe (chizma), oqimlar</td>
+                <td>1 hafta</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Komponentlar va dizayn tizimi</td>
+                <td>1–2 hafta</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td>Asosiy ekranlar (talaba, kompaniya)</td>
+                <td>2 hafta</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td>Qolgan ekranlar, holatlar, universitet va admin</td>
+                <td>1–2 hafta</td>
+              </tr>
+              <tr>
+                <td><strong>6</strong></td>
+                <td>Prototip, sinov, tuzatishlar</td>
+                <td>1 hafta</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Muddatlar taxminiy. Dizayner tajribasiga qarab o'zgaradi.</p>
+      </section>
+
+      <!-- 12. Byudjet va to'lov -->
+      <section id="sec-12" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">12</span>
+          <h2>Byudjet va to'lov</h2>
+        </div>
+        <ul>
+          <li><strong>Byudjet:</strong> <span class="budget-line">__________</span> so'm (to'ldiring)</li>
+          <li><strong>To'lov:</strong> bosqichma-bosqich, har bir bosqich tasdiqlangach</li>
+          <li><strong>Mualliflik huquqi:</strong> barcha fayllar kompaniyaga topshiriladi. Shrift va ikonka litsenziyalari yozma ravishda tekshirilsin.</li>
+        </ul>
+      </section>
+
+      <!-- 13. Dizayner tanlash mezonlari -->
+      <section id="sec-13" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">13</span>
+          <h2>Dizayner tanlash mezonlari</h2>
+        </div>
+        <ul>
+          <li>Portfolioda SaaS, marketplace yoki mobil ilova loyihalari bor.</li>
+          <li>Figma da ishlaydi va komponentlar tizimini tushunadi.</li>
+          <li>Telefon uchun dizayn tajribasi bor.</li>
+          <li>Kirill va lotin matnlar bilan ishlagan.</li>
+          <li>Tezkor aloqa va aniq muddatlarga rioya qiladi.</li>
+        </ul>
+        <p><strong>Qayerdan topish:</strong> Behance, Dribbble, Telegram dizayn guruhlari, Upwork.</p>
+      </section>
+
+      <!-- 14. Dizayn tizimi uchun kerakli komponentlar -->
+      <section id="sec-14" class="brief-section">
+        <div class="section-head">
+          <span class="section-num">14</span>
+          <h2>Dizayn tizimi uchun kerakli komponentlar (tekshirish ro'yxati)</h2>
+        </div>
+        <ul class="checklist">
+          <li><input type="checkbox" id="chk-1" /><label for="chk-1">Tugmalar: asosiy, ikkinchi darajali, xavfli, kichik</label></li>
+          <li><input type="checkbox" id="chk-2" /><label for="chk-2">Forma maydonlari: matn, raqam, tanlash, matn maydoni</label></li>
+          <li><input type="checkbox" id="chk-3" /><label for="chk-3">Kartochkalar: loyiha, profil, statistika</label></li>
+          <li><input type="checkbox" id="chk-4" /><label for="chk-4">Badge: 4 ta holat rangi</label></li>
+          <li><input type="checkbox" id="chk-5" /><label for="chk-5">Jadval: sarlavha, qator, bo'sh holat</label></li>
+          <li><input type="checkbox" id="chk-6" /><label for="chk-6">Filtr chiplari: faol va oddiy</label></li>
+          <li><input type="checkbox" id="chk-7" /><label for="chk-7">Navigatsiya: tepa menyu, telefon uchun burger</label></li>
+          <li><input type="checkbox" id="chk-8" /><label for="chk-8">Modal oyna</label></li>
+          <li><input type="checkbox" id="chk-9" /><label for="chk-9">Toast xabari</label></li>
+          <li><input type="checkbox" id="chk-10" /><label for="chk-10">Bo'sh holat (empty state)</label></li>
+          <li><input type="checkbox" id="chk-11" /><label for="chk-11">Yuklanish (skeleton)</label></li>
+          <li><input type="checkbox" id="chk-12" /><label for="chk-12">Xato xabari (inline va sahifa darajasida)</label></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="brief-footer">
+      TALENTBRIDGE — Dizayner uchun brif · Nazariyadan amaliyotga, tajribadan ishga
+    </footer>
+  </div>
+</body>
+</html>
