@@ -76,7 +76,9 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:co
 .problem-card h3{display:flex;align-items:center;gap:10px}
 .problem-card .ic{font-size:24px}
 .problem-card p{margin:0;color:var(--muted)}
-.arrow-line{display:flex;align-items:center;gap:12px;margin-top:18px;color:var(--brand-2);font-weight:600}
+.arrow-line{display:flex;align-items:center;gap:12px;margin-top:18px;color:var(--brand-2);font-weight:600;text-decoration:none;transition:gap .2s ease,color .2s ease}
+.arrow-line:hover{gap:18px;color:var(--brand)}
+.problem-card{cursor:pointer}
 
 /* HOW */
 .steps{counter-reset:step}
@@ -216,12 +218,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <h2>Talabada tajriba yo'q, kompaniyada esa tayyor xodim yetishmaydi</h2>
     <p class="lead">Ikki tomon bir-birini topa olmaydi. Mana, asosiy uzilishlar:</p>
     <div class="grid g3" style="margin-top:32px">
-      <div class="card problem-card reveal"><h3><span class="ic">🎓</span>Talabada tajriba yo'q</h3><p>Diplom bor, lekin real loyihada ishlagan tajriba yo'q.</p><div class="arrow-line">→ Real kompaniya loyihalari</div></div>
-      <div class="card problem-card reveal"><h3><span class="ic">🔍</span>Amaliyot joyini topish qiyin</h3><p>Yaxshi kompaniyalar bilan aloqa topish uchun tanish-bilish kerak.</p><div class="arrow-line">→ Kompaniyalar bilan hamkorlik</div></div>
-      <div class="card problem-card reveal"><h3><span class="ic">🧑‍💼</span>Ish beruvchi tajribali xodim izlaydi</h3><p>Rezyume ko'p, lekin ishni haqiqatda qila olishini tekshirish qiyin.</p><div class="arrow-line">→ Portfolio va reyting</div></div>
-      <div class="card problem-card reveal"><h3><span class="ic">🏫</span>Universitet amaliyotni nazorat qilolmaydi</h3><p>Talabalarning amaliy faoliyati hujjatlarda emas, raqamlarda ko'rinishi kerak.</p><div class="arrow-line">→ Raqamli monitoring</div></div>
-      <div class="card problem-card reveal"><h3><span class="ic">💸</span>Talaba daromad topolmaydi</h3><p>O'qish paytida ishlash imkoniyati cheklangan va noaniq.</p><div class="arrow-line">→ Pullik loyihalar</div></div>
-      <div class="card problem-card reveal"><h3><span class="ic">📉</span>Kompaniya yangi xodim topishda qiynaladi</h3><p>Ishga qabul qilish qimmat va sekin. Xato tanlov narxi katta.</p><div class="arrow-line">→ Talantlarni saralash tizimi</div></div>
+      <div class="card problem-card reveal"><h3><span class="ic">🎓</span>Talabada tajriba yo'q</h3><p>Diplom bor, lekin real loyihada ishlagan tajriba yo'q.</p><a class="arrow-line" href="#loyihalar">→ Real kompaniya loyihalari</a></div>
+      <div class="card problem-card reveal"><h3><span class="ic">🔍</span>Amaliyot joyini topish qiyin</h3><p>Yaxshi kompaniyalar bilan aloqa topish uchun tanish-bilish kerak.</p><a class="arrow-line" href="#boglanish">→ Kompaniyalar bilan hamkorlik</a></div>
+      <div class="card problem-card reveal"><h3><span class="ic">🧑‍💼</span>Ish beruvchi tajribali xodim izlaydi</h3><p>Rezyume ko'p, lekin ishni haqiqatda qila olishini tekshirish qiyin.</p><a class="arrow-line" href="#modullar">→ Portfolio va reyting</a></div>
+      <div class="card problem-card reveal"><h3><span class="ic">🏫</span>Universitet amaliyotni nazorat qilolmaydi</h3><p>Talabalarning amaliy faoliyati hujjatlarda emas, raqamlarda ko'rinishi kerak.</p><a class="arrow-line" href="#biznes">→ Raqamli monitoring</a></div>
+      <div class="card problem-card reveal"><h3><span class="ic">💸</span>Talaba daromad topolmaydi</h3><p>O'qish paytida ishlash imkoniyati cheklangan va noaniq.</p><a class="arrow-line" href="#loyihalar">→ Pullik loyihalar</a></div>
+      <div class="card problem-card reveal"><h3><span class="ic">📉</span>Kompaniya yangi xodim topishda qiynaladi</h3><p>Ishga qabul qilish qimmat va sekin. Xato tanlov narxi katta.</p><a class="arrow-line" href="#modullar">→ Talantlarni saralash tizimi</a></div>
     </div>
   </div>
 </section>
@@ -385,7 +387,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 </section>
 
 <!-- PLATFORM MODULES -->
-<section>
+<section id="modullar">
   <div class="wrap">
     <span class="eyebrow">Platforma tarkibi</span>
     <h2>MVP modullari</h2>
