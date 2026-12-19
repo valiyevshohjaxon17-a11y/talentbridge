@@ -85,6 +85,14 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:co
 .step{position:relative;padding-top:56px}
 .step::before{counter-increment:step;content:counter(step);position:absolute;top:20px;left:24px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:800;display:grid;place-items:center}
 .step p{margin:0;color:var(--muted);font-size:15px}
+.steps-wrap{position:relative}
+.steps .step{z-index:1;position:relative}
+.s-icon{position:absolute;top:16px;right:18px;font-size:26px}
+.s-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actor{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--brand-2) 14%,transparent);color:var(--brand-2)}
+.time{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.outcome{margin-top:28px;padding:18px 22px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 12%,transparent),color-mix(in srgb,var(--brand-2) 12%,transparent));font-size:15px}
+@media (min-width:901px){.steps-wrap::before{content:"";position:absolute;top:52px;left:9%;right:9%;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2));opacity:.35;z-index:0}}
 
 /* MARKETPLACE */
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
@@ -233,13 +241,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="wrap">
     <span class="eyebrow">Qanday ishlaydi</span>
     <h2>Beshta bosqichda: tajriba → tasdiqlangan ko'nikma → daromad → ish</h2>
-    <div class="grid g5 steps" style="margin-top:32px">
-      <div class="card step reveal"><h3>Talaba</h3><p>Ro'yxatdan o'tadi, yo'nalishi va ko'nikmalarini kiritadi.</p></div>
-      <div class="card step reveal"><h3>Moslashtirish</h3><p>Platforma talabani mos loyiha va kompaniya bilan bog'laydi.</p></div>
-      <div class="card step reveal"><h3>Real loyiha</h3><p>Talaba kompaniyaning haqiqiy topshirig'ini bajaradi.</p></div>
-      <div class="card step reveal"><h3>Baholash</h3><p>Kompaniya natijani tasdiqlaydi, talaba tavsiyanoma va portfolio oladi.</p></div>
-      <div class="card step reveal"><h3>Ishga joylashish</h3><p>Eng yaxshi natija ko'rsatgan talabaga ish yoki keyingi loyiha taklif qilinadi.</p></div>
+    <div class="steps-wrap">
+      <div class="grid g5 steps" style="margin-top:32px">
+        <div class="card step reveal"><span class="s-icon">📝</span><h3>Talaba</h3><p>Ro'yxatdan o'tadi, yo'nalishi va ko'nikmalarini kiritadi.</p><div class="s-meta"><span class="actor">Talaba</span><span class="time">1 kun</span></div></div>
+        <div class="card step reveal"><span class="s-icon">🧩</span><h3>Moslashtirish</h3><p>Platforma talabani mos loyiha va kompaniya bilan bog'laydi.</p><div class="s-meta"><span class="actor">Platforma</span><span class="time">Avtomatik</span></div></div>
+        <div class="card step reveal"><span class="s-icon">🛠️</span><h3>Real loyiha</h3><p>Talaba kompaniyaning haqiqiy topshirig'ini bajaradi.</p><div class="s-meta"><span class="actor">Talaba</span><span class="time">2–4 hafta</span></div></div>
+        <div class="card step reveal"><span class="s-icon">✅</span><h3>Baholash</h3><p>Kompaniya natijani tasdiqlaydi, talaba tavsiyanoma va portfolio oladi.</p><div class="s-meta"><span class="actor">Kompaniya</span><span class="time">3 kun</span></div></div>
+        <div class="card step reveal"><span class="s-icon">🚀</span><h3>Ishga joylashish</h3><p>Eng yaxshi natija ko'rsatgan talabaga ish yoki keyingi loyiha taklif qilinadi.</p><div class="s-meta"><span class="actor">Kompaniya</span><span class="time">Natijaga qarab</span></div></div>
+      </div>
     </div>
+    <div class="outcome reveal"><b>Natija:</b> talaba tajriba va tavsiyanoma oladi, kompaniya tayyor natija oladi, universitet amaliyotni raqamli nazorat qiladi.</div>
   </div>
 </section>
 
